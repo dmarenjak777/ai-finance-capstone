@@ -1,0 +1,38 @@
+{
+  "test_start": "2015-01-30",
+  "test_end": "2025-10-31",
+  "live_signal_date": "2025-11-28",
+  "top_k": 3,
+  "cost_bps": 10,
+  "tickers": [
+    "SPY",
+    "EFA",
+    "EEM",
+    "TLT",
+    "IEF",
+    "LQD",
+    "HYG",
+    "GLD",
+    "VNQ",
+    "DBC"
+  ],
+  "features": [
+    "mom_1m",
+    "mom_3m",
+    "mom_6m",
+    "mom_12_1",
+    "vol_1m",
+    "vol_3m",
+    "dist_high",
+    "vix",
+    "term_spread",
+    "credit_spread",
+    "vix_chg_3m",
+    "term_chg_3m",
+    "credit_chg_3m",
+    "p_calm",
+    "p_normal",
+    "p_stress"
+  ],
+  "seed": 42
+}
