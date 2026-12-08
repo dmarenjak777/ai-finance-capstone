@@ -1,0 +1,178 @@
+[
+  {
+    "test_year": 2015,
+    "last_train_signal": "2014-11-28",
+    "train_rows": 800,
+    "xgb_regime": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "ridge_alpha": 0.1
+  },
+  {
+    "test_year": 2016,
+    "last_train_signal": "2015-11-30",
+    "train_rows": 920,
+    "xgb_regime": {
+      "max_depth": 2,
+      "learning_rate": 0.03,
+      "n_estimators": 100
+    },
+    "xgb_base": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 100
+    },
+    "ridge_alpha": 100.0
+  },
+  {
+    "test_year": 2017,
+    "last_train_signal": "2016-11-30",
+    "train_rows": 1040,
+    "xgb_regime": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "ridge_alpha": 10.0
+  },
+  {
+    "test_year": 2018,
+    "last_train_signal": "2017-11-30",
+    "train_rows": 1160,
+    "xgb_regime": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "n_estimators": 100
+    },
+    "ridge_alpha": 100.0
+  },
+  {
+    "test_year": 2019,
+    "last_train_signal": "2018-11-30",
+    "train_rows": 1280,
+    "xgb_regime": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 100
+    },
+    "xgb_base": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 100
+    },
+    "ridge_alpha": 100.0
+  },
+  {
+    "test_year": 2020,
+    "last_train_signal": "2019-11-29",
+    "train_rows": 1400,
+    "xgb_regime": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "n_estimators": 100
+    },
+    "ridge_alpha": 1.0
+  },
+  {
+    "test_year": 2021,
+    "last_train_signal": "2020-11-30",
+    "train_rows": 1520,
+    "xgb_regime": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "ridge_alpha": 10.0
+  },
+  {
+    "test_year": 2022,
+    "last_train_signal": "2021-11-30",
+    "train_rows": 1640,
+    "xgb_regime": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "ridge_alpha": 10.0
+  },
+  {
+    "test_year": 2023,
+    "last_train_signal": "2022-11-30",
+    "train_rows": 1760,
+    "xgb_regime": {
+      "max_depth": 2,
+      "learning_rate": 0.03,
+      "n_estimators": 100
+    },
+    "xgb_base": {
+      "max_depth": 2,
+      "learning_rate": 0.03,
+      "n_estimators": 100
+    },
+    "ridge_alpha": 100.0
+  },
+  {
+    "test_year": 2024,
+    "last_train_signal": "2023-11-30",
+    "train_rows": 1880,
+    "xgb_regime": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 100
+    },
+    "xgb_base": {
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "n_estimators": 100
+    },
+    "ridge_alpha": 0.1
+  },
+  {
+    "test_year": 2025,
+    "last_train_signal": "2024-11-29",
+    "train_rows": 2000,
+    "xgb_regime": {
+      "max_depth": 2,
+      "learning_rate": 0.03,
+      "n_estimators": 300
+    },
+    "xgb_base": {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "n_estimators": 300
+    },
+    "ridge_alpha": 100.0
+  }
+]
