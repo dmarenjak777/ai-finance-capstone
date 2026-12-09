@@ -107,7 +107,7 @@ with tab1:
         }).sort_values("XGBoost")
 
         def highlight(v):
-            return "background-color: #dbe8f5; font-weight: 600" if v <= TOP_K else ""
+            return "background-color: rgba(70, 130, 200, 0.35); font-weight: 700" if v <= TOP_K else ""
 
         styled = (tbl.style.hide(axis="index")
                   .map(highlight, subset=["XGBoost", "Constrained", "Momentum"])
@@ -140,9 +140,10 @@ with tab1:
         df = pd.DataFrame({"Feature": [FEATURE_NAMES[f] for f in shown.index] + ["All other features"],
                            "Contribution": list(shown.values * 100) + [rest * 100]})
         df["Direction"] = np.where(df["Contribution"] >= 0, "Pushed up", "Pushed down")
+        df["Order"] = range(len(df))                       # biggest effect at the top, "all other" last
         chart = (alt.Chart(df).mark_bar()
                  .encode(x=alt.X("Contribution:Q", title="Contribution to predicted relative return (% points)"),
-                         y=alt.Y("Feature:N", sort=None, title=None,
+                         y=alt.Y("Feature:N", sort=alt.EncodingSortField(field="Order", order="ascending"), title=None,
                                  axis=alt.Axis(labelLimit=260, labelOverlap=False)),
                          color=alt.Color("Direction:N", scale=alt.Scale(domain=["Pushed up", "Pushed down"],
                                                                         range=["#2e7d32", "#c62828"]),
