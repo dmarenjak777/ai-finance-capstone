@@ -5,28 +5,29 @@ Capstone project for *AI for Finance* (Prof. Josep Gisbert). Individual project,
 
 ## Summary
 
-Each month, a gradient-boosting model (XGBoost) ranks 10 asset-class ETFs by expected next-month return and the portfolio holds the top 3. The model uses momentum and volatility signals, market-state variables (VIX, yield-curve slope, credit spread) and the probabilities of three market regimes (calm, normal, stress) estimated in real time with a Gaussian mixture model. It is compared with ridge regression, 12-month momentum, equal weight, 60/40 and SPY over a strict walk-forward test period (January 2015 to October 2025, 130 months, net of 10 bp transaction costs).
+Each month, a gradient-boosting model (XGBoost) ranks 10 asset-class ETFs by expected next-month return and the portfolio holds the top 3. The model uses momentum and volatility signals, market-state variables (VIX, yield-curve slope, credit spread) and the probabilities of three market regimes (calm, normal, stress) estimated in real time with a Gaussian mixture model. It is compared with ridge regression, 12-month momentum, equal weight, 60/40 and SPY over a strict walk-forward test period (130 monthly signals, January 2015 to October 2025, net of 10 bp transaction costs).
 
-**Main findings**
+**Main findings** (out-of-sample, returns earned February 2015 to November 2025, net of 10 bp)
 
-| Strategy | Ann. return | Sharpe | Max drawdown | Mean rank IC |
+| Strategy | Ann. return | Sharpe | Max drawdown (month-end) | Mean rank IC |
 |---|---|---|---|---|
-| XGBoost + regimes (main) | -1.1% | -0.18 | -36.9% | -0.073 |
-| XGBoost, constrained (pre-declared variant) | 4.2% | 0.23 | -26.9% | 0.004 |
-| 12-month momentum, top 3 | 5.7% | 0.39 | -16.2% | 0.025 |
-| 60/40 SPY/IEF | 7.8% | 0.62 | -20.5% | – |
-| SPY | 12.1% | 0.70 | -24.6% | – |
+| XGBoost + regimes (main) | -0.2% | -0.09 | -32.9% | -0.073 |
+| XGBoost, constrained (pre-declared variant) | 5.0% | 0.29 | -26.7% | 0.004 |
+| 12-month momentum, top 3 | 7.9% | 0.58 | -15.9% | 0.025 |
+| 60/40 SPY/IEF | 8.9% | 0.72 | -18.8% | – |
+| SPY | 13.8% | 0.78 | -23.8% | – |
 
-- The main model ranked ETFs significantly worse than random (IC t-stat -2.06). Its Sharpe ratio is significantly below momentum and 60/40 (block-bootstrap 95% intervals exclude zero). The failure persists at zero transaction costs, so it comes from the signal, not from trading costs.
-- SHAP shows the model leaned on high volatility and on macro interactions that are identical across ETFs in a given month, which points to overfitting. The relationships it learned were unstable across retraining years.
-- Regime features added nothing: the stress regime, calibrated on 2008, never appeared in the test period, including March 2020.
-- One variant was declared in advance (rank target + monotone momentum constraints). It removed the negative skill (Sharpe +0.41, consistent across 5 seeds) but found no positive skill, matching simple momentum and staying below 60/40.
+- The main model's rank IC was negative in all 6 random seeds tested (t-stat between -2.06 and -0.81). Its Sharpe ratio is significantly below both momentum and 60/40 in all 6 seeds (block-bootstrap 95% intervals). At zero transaction costs its Sharpe is 0.00, so the failure comes from the signal, not from trading costs.
+- SHAP shows the model leaned on high volatility and on macro variables. Macro and regime inputs take one value per month for all ETFs, so they can affect rankings only through interactions, which points to overfitting. The relationships it learned changed across retraining years.
+- Regime features added nothing: the stress state (September 2008 to June 2009) never occurred in the test period, and March 2020 was classified as normal.
+- One variant was declared in advance (rank target + monotone momentum constraints). It beat the main model in 5 of 6 seeds (average Sharpe gain +0.26) but showed no reliable ranking skill (IC close to zero). It was not significantly different from momentum in 5 of 6 seeds and was significantly below 60/40 in 3 of 6.
+- In 2022 every strategy lost money; momentum lost least (-8.5%) and both XGBoost models lost most (about -22%).
 
 ## Repository structure
 
 ```
 capstone.ipynb           Full pipeline: runs top to bottom and creates every table and figure
-app.py                   Streamlit demo (reads results/demo/, no live data calls)
+app/                     Streamlit demo (reads results/demo/, no live data calls)
 requirements.txt         Exact package versions used
 data/                    Frozen data snapshot (prices, FRED series, model panel)
 results/                 Tables (CSV), figures (PNG), saved models, tuning log
@@ -36,8 +37,8 @@ results/demo/            Files used by the demo app
 ## How to reproduce
 
 1. Open `capstone.ipynb` in Google Colab (File → Open notebook → GitHub tab, paste this repository's URL).
-2. In **Cell 00**, set `USE_DRIVE = False`. The cell clones this repository so the notebook uses the frozen data snapshot.
-3. Run **Runtime → Run all**. Cells 16 and 18 retrain every model and take a few minutes.
+2. **Cell 00** is set to `USE_DRIVE = False`: it clones this repository so the notebook uses the frozen data snapshot. No manual step is needed.
+3. Run **Runtime → Run all**. Cells 16 and 18 retrain every model and take several minutes.
 4. All results are written to `results/`. With the snapshot and the fixed seed (42), every number in the manuscript is reproduced exactly. This was verified by re-running from a fresh runtime.
 
 If the snapshot files are removed, Cells 1–2 download the data again. Yahoo Finance revises adjusted prices over time, so a new download can shift results slightly.
@@ -56,15 +57,17 @@ Sample: April 2007 to November 2025. The data snapshot is included only to make 
 
 ## Methodology at a glance
 
-- **Target:** each ETF's next-month return relative to the cross-sectional average, measured from the close of the first trading day after the signal (one-day execution lag).
+- **Target:** each ETF's next-month return relative to the cross-sectional average, measured from the close of the first trading day after the signal (one-day execution lag) to the next month-end.
+- **Backtest:** each portfolio is held from the close of the first trading day after signal t to the close of the first trading day after signal t+1, so holding periods connect.
 - **Features:** momentum (1, 3, 6, 12-1 months), volatility (1 and 3 months) and distance from the 12-month high, all as monthly cross-sectional ranks; VIX, term spread, credit spread and their 3-month changes; regime probabilities.
 - **Validation:** expanding-window walk-forward, retrained every January. Training uses only signals whose outcomes were known before the test year (December is excluded). Hyperparameters are chosen on the last 24 months of each training window by rank IC. Regimes are refitted each year on past data only.
 - **Leakage controls:** forward-fill only, automated tests that features are unchanged when future data is deleted, target alignment test, training-window assertion.
-- **Evaluation:** Sharpe, max drawdown, Calmar, turnover, rank IC; robustness to transaction costs (0–50 bp), number of ETFs held, sub-periods, regimes and random seeds; block-bootstrap tests of Sharpe differences.
+- **Evaluation:** Sharpe, max drawdown (month-end), Calmar, turnover, rank IC; robustness to transaction costs (0–50 bp), number of ETFs held, sub-periods (by the year the return was earned), regimes and 6 random seeds; block-bootstrap tests of Sharpe differences.
+- **Independent review:** a separate AI review of the finished notebook found a backtest timing error (the first trading day of each month was unearned) and overstated seed claims. Both were fixed; the models, IC and the pre-declared variant were unchanged. See the post-hoc notes in the notebook.
 
 ## Limitations
 
-One universe of 10 ETFs; a single test period dominated by US equity outperformance; results vary with the random seed (reported); the stress regime never occurred out of sample; month-end signals only.
+One universe of 10 ETFs; a single test period dominated by US equity outperformance; results vary with the random seed (reported per seed); macro and regime inputs can act only through interactions; the stress regime never occurred out of sample; month-end signals only; drawdowns measured on month-end values understate intra-month losses.
 
 ## Use of generative AI
 
