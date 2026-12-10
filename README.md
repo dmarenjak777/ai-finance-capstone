@@ -18,8 +18,8 @@ Each month, a gradient-boosting model (XGBoost) ranks 10 asset-class ETFs by exp
 | SPY | 13.8% | 0.78 | -23.8% | – |
 
 - The main model's rank IC was negative in all 6 random seeds tested (t-stat between -2.06 and -0.81). Its Sharpe ratio is significantly below both momentum and 60/40 in all 6 seeds (block-bootstrap 95% intervals). At zero transaction costs its Sharpe is about zero (0.003), so the failure comes from the signal, not from trading costs.
-- SHAP shows the first model drew 45% of its importance from macro and regime inputs, which take one value per month for all ETFs and can affect rankings only through interactions. Every model from 2017 to 2024 bet against 12-1 momentum (higher momentum lowered the forecast), a pattern learned from the 2009 rebound that did not repeat.
-- Regime features added nothing: the stress state (September 2008 to June 2009) never occurred in the test period, and March 2020 was classified as normal.
+- SHAP shows the first model drew 45% of its importance from macro and regime inputs, which take one value per month for all ETFs and can affect rankings only through interactions. Every model from 2017 to 2024 bet against 12-1 momentum (higher momentum lowered the forecast), a pattern that appeared once 2016, a momentum-crash year, entered the training data and did not pay afterwards.
+- Regime features added nothing at seed 42: the stress state (September 2008 to June 2009) never occurred in the test period, and March 2020 was classified as normal.
 - One variant was declared in advance (rank target + monotone momentum constraints). It beat the main model in 5 of 6 seeds (average Sharpe gain +0.26) but showed no reliable ranking skill (IC close to zero). It was not significantly different from momentum in 5 of 6 seeds and was significantly below 60/40 in 3 of 6.
 - In 2022 every strategy lost money. Momentum lost least (-8.5%) and the three XGBoost models lost most (-21.7% to -26.0%).
 
